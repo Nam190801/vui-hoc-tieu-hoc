@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vui Học Tiểu Học — Toán &amp; Tiếng Anh Lớp 1–5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Nunito:wght@700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=20261226c" />
+</head>
+<body>
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" id="btn-home" type="button" title="Về trang chủ">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="40" height="40" fill="none">
+            <rect width="48" height="48" rx="14" fill="url(#brandGrad)" />
+            <circle cx="17" cy="21" r="6.5" fill="#fff" />
+            <circle cx="31" cy="21" r="6.5" fill="#fff" />
+            <circle cx="18" cy="21" r="3" fill="#1E293B" />
+            <circle cx="30" cy="21" r="3" fill="#1E293B" />
+            <circle cx="19" cy="19.5" r="1.1" fill="#fff" />
+            <circle cx="31" cy="19.5" r="1.1" fill="#fff" />
+            <path d="M24 24.5 L20.5 29 L27.5 29 Z" fill="#FFB703" stroke="#E07A00" stroke-width="1.2" stroke-linejoin="round" />
+            <path d="M12 13 C15 9, 19 10, 21 13" stroke="#fff" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M27 13 C29 10, 33 9, 36 13" stroke="#fff" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M16 36 Q24 41 32 36" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none" />
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#38BDF8" />
+                <stop offset="1" stop-color="#2563EB" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Vui Học Tiểu Học</strong>
+          <small>Toán &amp; Tiếng Anh · Lớp 1–5</small>
+        </span>
+      </button>
+
+      <div class="topbar-actions">
+        <div class="role-switch" role="tablist" aria-label="Chuyển vai trò">
+          <button type="button" class="role-btn active" id="role-student" role="tab" aria-selected="true">
+            <span aria-hidden="true">🎒</span> Học sinh
+          </button>
+          <button type="button" class="role-btn" id="role-teacher" role="tab" aria-selected="false">
+            <span aria-hidden="true">👩‍🏫</span> Giáo viên
+          </button>
+        </div>
+
+        <button type="button" class="btn btn-soft btn-sm" id="btn-firebase-config" title="Cấu hình đồng bộ Firebase">
+          <span id="fb-status-dot">⚪</span> Firebase
+        </button>
+        <button type="button" class="icon-pill" id="btn-sound-toggle" title="Bật/tắt âm thanh" aria-label="Bật hoặc tắt âm thanh">
+          <span id="sound-icon">🔊</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" class="app-container" aria-live="polite"></main>
+
+  <footer class="app-footer">
+    <p>
+      Bản chạy thử <strong>Vui Học Tiểu Học</strong> · Dữ liệu được lưu tạm trên trình duyệt của bạn.
+      <button type="button" class="link-btn" id="btn-reset-demo">Khôi phục dữ liệu mẫu</button>
+    </p>
+  </footer>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script src="sound.js"></script>
+  <script src="data.js"></script>
+  <script src="question_bank_gen.js"></script>
+  <script src="extra_subjects.js"></script>
+  <script src="firebase_sync.js"></script>
+  <script src="app.js?v=20261226c"></script>
+</body>
+</html>

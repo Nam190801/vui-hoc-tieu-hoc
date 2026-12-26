@@ -1,0 +1,19 @@
+# Build artifacts & compiled apps
+build/
+dist/
+*.spec
+__pycache__/
+*.pyc
+build_icons/
+
+# Local runtime data & secrets (NEVER commit!)
+data/
+*.tmp
+gemini_key.txt
+firebase_config.json
+session_*.json
+shared_data.json
+
+# OS noise
+Thumbs.db
+.DS_Store
