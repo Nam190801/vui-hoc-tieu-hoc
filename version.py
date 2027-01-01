@@ -1,6 +1,6 @@
 """Single source of truth for Vui Hoc Tieu Hoc version & GitHub update config."""
 
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.0.1"
 GITHUB_REPO = "Nam190801/vui-hoc-tieu-hoc"
 
 INSTALLER_ASSETS = {

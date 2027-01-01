@@ -66,7 +66,7 @@
       bankFilterGrade: 1,
       bankFilterSubject: "math",
       bankSelectedLessonId: "g1-math-1",
-      genCount: 10,
+      genCount: 60,
       genMode: "offline", // 'offline' | 'ai'
       genAiTopic: "",
       genAiBusy: false,
@@ -892,49 +892,7 @@
 
   function promptLessonStart(lesson) {
     if (!lesson) return;
-    const total = getLessonQuestionCount(lesson);
-    if (total <= 12) {
-      startLessonQuiz(lesson, "lesson");
-      return;
-    }
-    const mid = Math.min(20, total);
-    openModal(
-      `${lesson.icon} ${esc(lesson.title)}`,
-      `
-      <p style="margin:0 0 8px;color:#5a6d85;font-size:0.94rem;">
-        Bài này có sẵn <strong>${total} câu hỏi</strong>. Em muốn làm bao nhiêu câu trong lượt này?
-      </p>
-      <div class="mode-picker-grid">
-        <button type="button" class="mode-choice-btn" id="pick-q-10">
-          <span style="font-size:1.5rem;">⚡</span>
-          <strong>10 câu</strong>
-          <small>Luyện nhanh (~3 phút)</small>
-        </button>
-        <button type="button" class="mode-choice-btn" id="pick-q-mid">
-          <span style="font-size:1.5rem;">📘</span>
-          <strong>${mid} câu</strong>
-          <small>Ôn vừa sức</small>
-        </button>
-        <button type="button" class="mode-choice-btn" id="pick-q-all">
-          <span style="font-size:1.5rem;">🏆</span>
-          <strong>Tất cả ${total} câu</strong>
-          <small>Thử thách trọn bộ</small>
-        </button>
-      </div>
-    `
-    );
-    document.getElementById("pick-q-10").addEventListener("click", () => {
-      closeModal();
-      startLessonQuiz(lesson, "lesson", 10);
-    });
-    document.getElementById("pick-q-mid").addEventListener("click", () => {
-      closeModal();
-      startLessonQuiz(lesson, "lesson", mid);
-    });
-    document.getElementById("pick-q-all").addEventListener("click", () => {
-      closeModal();
-      startLessonQuiz(lesson, "lesson", null);
-    });
+    startLessonQuiz(lesson, "lesson", null);
   }
 
   function startMistakeReview() {
@@ -2171,11 +2129,17 @@
           </div>
           <div class="form-field">
             <label for="gen-count">Số lượng câu hỏi</label>
-            <select class="select" id="gen-count">
-              ${(state.genMode === "ai" ? [5, 10, 15, 20] : [10, 20, 30, 60])
-                .map((n) => `<option value="${n}" ${Number(state.genCount) === n ? "selected" : ""}>${n} câu hỏi</option>`)
-                .join("")}
-            </select>
+            ${
+              state.genMode === "ai"
+                ? `<select class="select" id="gen-count">
+                    ${[5, 10, 15, 20]
+                      .map((n) => `<option value="${n}" ${Number(state.genCount) === n ? "selected" : ""}>${n} câu hỏi</option>`)
+                      .join("")}
+                   </select>`
+                : `<select class="select" id="gen-count" disabled title="Chế độ Offline cố định 60 câu hỏi">
+                    <option value="60" selected>60 câu hỏi (cố định)</option>
+                   </select>`
+            }
           </div>
           <div class="form-field">
             <label for="gen-title">Tên bài tập (tùy chọn)</label>
@@ -3107,7 +3071,7 @@
     if (genOffline) {
       genOffline.addEventListener("click", () => {
         state.genMode = "offline";
-        if (![10, 20, 30, 60].includes(Number(state.genCount))) state.genCount = 10;
+        state.genCount = 60;
         render();
       });
     }
@@ -3139,7 +3103,7 @@
     async function runTeacherGenerator(alsoAssign) {
       const grade = Number(document.getElementById("gen-grade").value);
       const subject = document.getElementById("gen-subject").value;
-      const count = Number(document.getElementById("gen-count").value);
+      const count = state.genMode === "offline" ? 60 : Number(document.getElementById("gen-count").value);
       const customTitle = (document.getElementById("gen-title")?.value || "").trim();
       const g = GRADES.find((item) => item.id === grade);
 
